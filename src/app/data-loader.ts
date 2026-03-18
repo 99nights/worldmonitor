@@ -108,6 +108,7 @@ import { ingestHeadlines } from '@/services/trending-keywords';
 import type { ListFeedDigestResponse } from '@/generated/client/worldmonitor/news/v1/service_client';
 import type { GetSectorSummaryResponse, ListMarketQuotesResponse } from '@/generated/client/worldmonitor/market/v1/service_client';
 import { mountCommunityWidget } from '@/components/CommunityWidget';
+import { binanceWs, fetchBinanceCommoditySnapshot, type BinanceTicker } from '@/services/binance-ws';
 import { ResearchServiceClient } from '@/generated/client/worldmonitor/research/v1/service_client';
 import {
   MarketPanel,
@@ -126,6 +127,7 @@ import {
   UcdpEventsPanel,
   TradePolicyPanel,
   SupplyChainPanel,
+  BinanceCommoditiesPanel,
 } from '@/components';
 import { SatelliteFiresPanel } from '@/components/SatelliteFiresPanel';
 import { classifyNewsItem } from '@/services/positive-classifier';
@@ -245,6 +247,7 @@ export class DataLoaderManager implements AppModule {
     if (this.imageryRetryTimer) { clearTimeout(this.imageryRetryTimer); this.imageryRetryTimer = null; }
     this.applyTimeRangeFilterToNewsPanelsDebounced.cancel();
     stopOrefPolling();
+    if (this.binanceUnsubscribe) { this.binanceUnsubscribe(); this.binanceUnsubscribe = null; }
     if (this.boundMarketWatchlistHandler) {
       window.removeEventListener('wm-market-watchlist-changed', this.boundMarketWatchlistHandler as EventListener);
       this.boundMarketWatchlistHandler = null;
@@ -362,6 +365,9 @@ export class DataLoaderManager implements AppModule {
     if (SITE_VARIANT !== 'happy') {
       if (shouldLoadAny(['markets', 'heatmap', 'commodities', 'crypto'])) {
         tasks.push({ name: 'markets', task: runGuarded('markets', () => this.loadMarkets()) });
+      }
+      if (shouldLoad('binance-commodities')) {
+        tasks.push({ name: 'binance', task: runGuarded('binance', () => this.loadBinanceCommodities()) });
       }
       if (SITE_VARIANT === 'finance' && getSecretState('WORLDMONITOR_API_KEY').present && shouldLoad('stock-analysis')) {
         tasks.push({ name: 'stockAnalysis', task: runGuarded('stockAnalysis', () => this.loadStockAnalysis()) });
@@ -1283,6 +1289,33 @@ export class DataLoaderManager implements AppModule {
       this.ctx.statusPanel?.updateApi('CoinGecko', { status: crypto.length > 0 ? 'ok' : 'error' });
     } catch {
       this.ctx.statusPanel?.updateApi('CoinGecko', { status: 'error' });
+    }
+  }
+
+  private binanceUnsubscribe: (() => void) | null = null;
+
+  private async loadBinanceCommodities(): Promise<void> {
+    const panel = this.ctx.panels['binance-commodities'] as BinanceCommoditiesPanel | undefined;
+    if (!panel) return;
+
+    // Load initial snapshot via REST for instant first paint
+    try {
+      const snapshot = await fetchBinanceCommoditySnapshot();
+      if (snapshot.length > 0) {
+        panel.renderTickers(snapshot);
+        this.ctx.statusPanel?.updateApi('Binance', { status: 'ok' });
+      }
+    } catch {
+      // REST failed, WebSocket will provide data
+    }
+
+    // Subscribe to live WebSocket updates
+    if (!this.binanceUnsubscribe) {
+      this.binanceUnsubscribe = binanceWs.subscribe((tickers) => {
+        if (this.ctx.isDestroyed) return;
+        panel.renderTickers(tickers);
+        this.ctx.statusPanel?.updateApi('Binance', { status: 'ok' });
+      });
     }
   }
 

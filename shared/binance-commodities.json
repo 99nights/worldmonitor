@@ -1,0 +1,104 @@
+{
+  "tokens": [
+    {
+      "symbol": "PAXGUSDT",
+      "name": "PAX Gold",
+      "display": "PAXG",
+      "category": "precious-metals",
+      "commodity": "Gold"
+    },
+    {
+      "symbol": "XAUTUSDT",
+      "name": "Tether Gold",
+      "display": "XAUT",
+      "category": "precious-metals",
+      "commodity": "Gold"
+    },
+    {
+      "symbol": "XAGUSDT",
+      "name": "Silver",
+      "display": "XAG",
+      "category": "precious-metals",
+      "commodity": "Silver"
+    },
+    {
+      "symbol": "XAUUSDT",
+      "name": "Gold",
+      "display": "XAU",
+      "category": "precious-metals",
+      "commodity": "Gold"
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "name": "Aave",
+      "display": "AAVE",
+      "category": "defi",
+      "commodity": "DeFi Lending"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "name": "BNB",
+      "display": "BNB",
+      "category": "platform",
+      "commodity": "Exchange"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "name": "Bitcoin",
+      "display": "BTC",
+      "category": "store-of-value",
+      "commodity": "Digital Gold"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "name": "Ethereum",
+      "display": "ETH",
+      "category": "platform",
+      "commodity": "Smart Contracts"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "name": "Solana",
+      "display": "SOL",
+      "category": "platform",
+      "commodity": "Smart Contracts"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "name": "Chainlink",
+      "display": "LINK",
+      "category": "oracle",
+      "commodity": "Oracle Network"
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "name": "Avalanche",
+      "display": "AVAX",
+      "category": "platform",
+      "commodity": "Smart Contracts"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "name": "XRP",
+      "display": "XRP",
+      "category": "payments",
+      "commodity": "Cross-border"
+    }
+  ],
+  "perpetuals": [
+    {
+      "symbol": "XAUUSDT",
+      "name": "Gold Perpetual",
+      "display": "GOLD-PERP",
+      "category": "precious-metals",
+      "commodity": "Gold"
+    },
+    {
+      "symbol": "XAGUSDT",
+      "name": "Silver Perpetual",
+      "display": "SILVER-PERP",
+      "category": "precious-metals",
+      "commodity": "Silver"
+    }
+  ]
+}

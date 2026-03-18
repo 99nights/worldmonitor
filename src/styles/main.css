@@ -5640,6 +5640,51 @@ body.playback-mode .status-dot {
   opacity: 0.8;
 }
 
+/* Binance Commodities */
+.binance-section {
+  margin-bottom: 10px;
+}
+
+.binance-section-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.binance-running-good {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.binance-live-badge {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 6px 0 2px;
+  opacity: 0.6;
+}
+
+.binance-live-badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #44ff88;
+  margin-right: 4px;
+  animation: binance-pulse 2s infinite;
+}
+
+@keyframes binance-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
 /* Predictions */
 .prediction-item {
   padding: 10px 0;
